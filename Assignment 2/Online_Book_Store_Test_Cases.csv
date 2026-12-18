@@ -1,0 +1,46 @@
+Test Case ID,Test Suite,Section,Test Scenario,Test Steps,Expected Result,Priority,Test Type,Status,Defect ID,Comments
+TC-1,Authentication & User Management,User Registration & Login,Register a new user with valid details,"1. Open Register page.
+2. Enter valid name, unique email, password, and confirm password.
+3. Click 'Register'.",Account is created successfully and user is redirected to Login or Dashboard with confirmation message.,High,Smoke / Functional / Automation Candidate,Pass,,
+TC-2,Authentication & User Management,User Registration & Login,Register with an already existing email,"1. Open Register page.
+2. Enter an email already registered.
+3. Fill valid password and submit.",System rejects registration and displays 'Email already exists' error message.,High,Negative / Functional,Pass,,
+TC-3,Authentication & User Management,User Registration & Login,Register with mismatched passwords,"1. Open Register page.
+2. Enter different values in Password and Confirm Password.
+3. Click 'Register'.",Registration is blocked with validation error: 'Passwords do not match'.,Medium,Negative / Functional,Pass,,
+TC-4,Authentication & User Management,User Registration & Login,Login with valid credentials,"1. Open Login page.
+2. Enter registered email and valid password.
+3. Click 'Login'.",User is logged in successfully and redirected to the Book Store homepage/profile.,High,Smoke / Regression / Automation Candidate,Pass,,
+TC-5,Authentication & User Management,User Registration & Login,Login with invalid password,"1. Open Login page.
+2. Enter valid email and wrong password.
+3. Click 'Login'.",Login fails and displays 'Invalid email or password' without exposing which field failed.,High,Negative / Automation Candidate,Pass,,
+TC-6,"Catalog, Search & Book Details",Browse & Search,Browse book catalog by category,"1. Open homepage.
+2. Click a category (e.g., 'Fiction' or 'Technology').","Relevant books in the selected category load with title, cover image, and price.",High,Smoke / Regression,Pass,,
+TC-7,"Catalog, Search & Book Details",Browse & Search,Search book by exact title,"1. Click search bar.
+2. Enter an existing book title.
+3. Press Enter / click Search.",Matching book appears in search results within acceptable time (< 3 sec).,High,Smoke / Automation Candidate,Pass,,
+TC-8,"Catalog, Search & Book Details",Browse & Search,Search book with non-existent keyword,"1. Enter random text (e.g., 'xyz123nonexistent') in search bar.
+2. Submit search.",System displays friendly 'No books found matching your search' message.,Medium,Negative,Pass,,
+TC-9,"Catalog, Search & Book Details",Browse & Search,View complete book details,"1. From catalog/search results, click a book title.","Book detail page displays title, author, ISBN, price, synopsis, availability status, and 'Add to Cart' button.",High,Regression / Functional,Pass,,
+TC-10,"Catalog, Search & Book Details",Browse & Search,Filter books by price range,"1. Open catalog page.
+2. Apply Min/Max price filter (e.g., $10-$30).",Only books within the $10-$30 range are displayed.,Low,Regression / Functional,Fail,BUG-001,Price filter displays books slightly above the selected maximum price limit.
+TC-11,Shopping Cart & Checkout,Cart & Order Placement,Add an in-stock book to cart,"1. Open an in-stock book details page.
+2. Click 'Add to Cart'.
+3. Open Cart.",Book is added with quantity 1; cart badge count and subtotal update correctly.,High,Smoke / Automation Candidate,Pass,,
+TC-12,Shopping Cart & Checkout,Cart & Order Placement,Update book quantity in cart,"1. Open Cart with 1 item.
+2. Increase quantity from 1 to 3.",Quantity updates to 3 and total price recalculates accurately.,High,Regression / Automation Candidate,Pass,,
+TC-13,Shopping Cart & Checkout,Cart & Order Placement,Remove book from cart,"1. Open Cart with an item.
+2. Click 'Remove' / Delete icon.",Item is removed; empty cart message is displayed if no items remain.,Medium,Regression / Functional,Pass,,
+TC-14,Shopping Cart & Checkout,Cart & Order Placement,Add quantity exceeding available stock,"1. Open a book with limited stock (e.g., 5 left).
+2. Try adding quantity 50.
+3. Click 'Add to Cart'.",System prevents action and shows 'Only X items available in stock'.,High,Negative / Functional,Fail,BUG-002,System accepts quantity greater than available stock without showing a stock warning.
+TC-15,Shopping Cart & Checkout,Cart & Order Placement,Checkout with valid shipping & payment details,"1. Open Cart with items.
+2. Click 'Proceed to Checkout'.
+3. Enter valid address and test payment info.
+4. Confirm order.",Order is placed successfully and user is redirected to Order Confirmation page with Order ID.,High,Smoke / Regression,Blocked,ENV-001,Sandbox payment gateway endpoint was unavailable/timed out during checkout.
+TC-16,Shopping Cart & Checkout,Cart & Order Placement,Checkout with empty required shipping fields,"1. Proceed to Checkout.
+2. Leave Address / City / Phone blank.
+3. Click 'Place Order'.",Checkout is blocked and inline validation errors highlight missing required fields.,High,Negative / Functional,Pass,,
+TC-17,Non-Functional Checks,Security & Usability,Password field masking (Security),"1. Go to Login / Register page.
+2. Type characters in the Password input field.",Characters are masked (dots/asterisks) and not visible in plain text.,High,Security / Smoke,Pass,,
+TC-18,Non-Functional Checks,Security & Usability,Responsive layout & navigation (Usability),1. Open catalog and cart pages on desktop and resized mobile viewport.,"Elements, menus, and buttons remain readable and clickable without overlapping or horizontal overflow.",Medium,Usability / Functional,Pass,,
